@@ -1,15 +1,11 @@
-* {
-    bg0: #282828;
-    bg1: #3c3836;
-    fg1: #ebdbb2;
-    fg2: #d5c4a1;
-    yellow: #fabd2f;
-    orange: #fe8019;
-    gray: #928374;
+@import "~/.config/themes/current/colors.rasi"
+@import "~/.config/rofi/font.rasi"
 
+* {
     background-color: transparent;
     text-color: @fg1;
-    font: "JetBrainsMono Nerd Font 12";
+    foreground: @fg1;
+    normal-foreground: @fg1;
 }
 
 window {
@@ -30,6 +26,7 @@ inputbar {
     background-color: @bg1;
     border-radius: 1px;
     padding: 8px 12px;
+    spacing: 8px;
     children: [ prompt, entry ];
 }
 
@@ -40,6 +37,8 @@ prompt {
 entry {
     placeholder: "Search...";
     placeholder-color: @gray;
+    text-color: @fg1;
+    cursor: text;
 }
 
 listview {
@@ -52,13 +51,65 @@ element {
     padding: 6px 10px;
     border-radius: 1px;
     background-color: transparent;
+    text-color: @fg1;
+    cursor: pointer;
 }
 
-element selected {
+element normal.normal {
+    background-color: transparent;
+    text-color: @fg1;
+}
+
+element normal.urgent {
+    background-color: @bg0;
+    text-color: @orange;
+}
+
+element normal.active {
+    background-color: @bg0;
+    text-color: @yellow;
+}
+
+element selected.normal {
     background-color: @bg1;
+    text-color: @yellow;
+}
+
+element selected.urgent {
+    background-color: @bg1;
+    text-color: @orange;
+}
+
+element selected.active {
+    background-color: @bg1;
+    text-color: @yellow;
+}
+
+element alternate.normal {
+    background-color: transparent;
+    text-color: @fg1;
+}
+
+element alternate.urgent {
+    background-color: @bg0;
+    text-color: @orange;
+}
+
+element alternate.active {
+    background-color: @bg0;
     text-color: @yellow;
 }
 
 element-text {
     vertical-align: 0.5;
+    background-color: transparent;
+    text-color: inherit;
+    cursor: inherit;
+}
+
+element-icon {
+    background-color: transparent;
+    size: 20px;
+    margin: 0 8px 0 0;
+    cursor: inherit;
 }
