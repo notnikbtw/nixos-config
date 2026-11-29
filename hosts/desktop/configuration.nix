@@ -32,7 +32,6 @@
     imports = [
       ../../home/home.nix
       ../../profiles/home/plasma.nix
-      ./plasma
     ];
   };
 
