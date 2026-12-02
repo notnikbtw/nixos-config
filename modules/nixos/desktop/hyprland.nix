@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  imports = [ ./screen-capture.nix ];
+  imports = [ ./screen-capture.nix ./thunar.nix ];
 
   services.greetd = {
     enable = true;
@@ -17,11 +17,22 @@
     xwayland.enable = true;
   };
 
+  services.blueman.enable = true;
+
   environment.systemPackages = with pkgs; [
     hyprlock
     awww
     hyprsunset
     (rofi.override { plugins = [ rofi-calc ]; })
+
+    libqalculate
+    wtype
+    brightnessctl
+    playerctl
+    networkmanagerapplet
+    pavucontrol
+    file-roller
+    loupe
   ];
 
   # Without UWSM nothing activates graphical-session.target, which
