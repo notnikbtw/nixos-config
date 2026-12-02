@@ -15,7 +15,6 @@
     ../../modules/nixos/btrfs-snapper.nix
     ../../modules/nixos/docker.nix
     ../../modules/nixos/steam.nix
-    ../../modules/nixos/desktop/thunar.nix
     ../../modules/nixos/services/syncthing.nix
     ../../modules/nixos/desktop/bluetooth.nix
     ../../profiles/nixos/development.nix

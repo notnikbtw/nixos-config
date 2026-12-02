@@ -13,4 +13,18 @@
     Use=true
     VariantList=,
   '';
+
+  xdg.mimeApps.defaultApplications = {
+    "image/png" = [ "org.kde.gwenview.desktop" ];
+    "image/jpeg" = [ "org.kde.gwenview.desktop" ];
+    "image/gif" = [ "org.kde.gwenview.desktop" ];
+    "image/webp" = [ "org.kde.gwenview.desktop" ];
+
+    "application/zip" = [ "org.kde.ark.desktop" ];
+    "application/x-tar" = [ "org.kde.ark.desktop" ];
+    "application/x-7z-compressed" = [ "org.kde.ark.desktop" ];
+    "application/x-rar" = [ "org.kde.ark.desktop" ];
+
+    "inode/directory" = [ "org.kde.dolphin.desktop" ];
+  };
 }

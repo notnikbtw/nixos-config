@@ -10,4 +10,10 @@
 
   services.tumbler.enable = true;
   services.gvfs.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    ffmpegthumbnailer
+    webp-pixbuf-loader
+    librsvg
+  ];
 }
