@@ -8,6 +8,7 @@
     ../modules/nixos/boot.nix
     ../modules/nixos/btrfs-snapper.nix
     ../modules/nixos/zsh.nix
+    ../modules/nixos/appearance.nix
 
     # Users
     ../users/nik

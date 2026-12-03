@@ -1,8 +1,17 @@
-{ pkgs, ... }:
+{ osConfig, lib, pkgs, ... }:
+let
+  kwriteconfig = "${pkgs.kdePackages.kconfig}/bin/kwriteconfig6";
+  appearance = osConfig.my.appearance;
+in
 {
   imports = [
     ./settings.nix
   ];
+
+  # Runs after the settings snapshot is restored, so these values win over it
+  home.activation.plasmaAppearance = lib.hm.dag.entryAfter [ "writeBoundary" "restorePlasma" ] ''
+    run ${kwriteconfig} --file kdeglobals --group Icons --key Theme ${lib.escapeShellArg appearance.icons.name}
+  '';
 
   xdg.dataFile."color-schemes/Gruvbox.colors".source = "${pkgs.kde-gruvbox}/share/color-schemes/Gruvbox.colors";
 

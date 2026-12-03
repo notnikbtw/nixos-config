@@ -3,7 +3,6 @@
   home.stateVersion = "26.05";
 
   imports = [
-    ./settings.nix
     ./kitty.nix
     ./zsh.nix
     ./tmux.nix

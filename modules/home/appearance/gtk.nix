@@ -1,7 +1,10 @@
-{ config, pkgs, ... }:
+{ config, osConfig, pkgs, ... }:
 let
   cursor = config.home.pointerCursor;
+  fonts = osConfig.my.appearance.fonts;
+  icons = osConfig.my.appearance.icons;
   gtkSettings = builtins.readFile ./themes/gruvbox/gtk3.ini + ''
+    gtk-icon-theme-name=${icons.name}
     gtk-cursor-theme-name=${cursor.name}
     gtk-cursor-theme-size=${toString cursor.size}
   '';
@@ -23,27 +26,27 @@ in
 
   home.packages = with pkgs; [
     gruvbox-gtk-theme
-    papirus-icon-theme
+    icons.package
     adwaita-icon-theme
-  ];
+  ] ++ osConfig.my.appearance.extraIconThemes;
 
   dconf.settings = {
     "org/gnome/desktop/interface" = {
-      icon-theme = "Papirus-Dark";
+      icon-theme = icons.name;
       cursor-theme = cursor.name;
       cursor-size = cursor.size;
       color-scheme = "prefer-dark";
-      font-name = "${config.hostSettings.uiFontFamily} ${toString config.hostSettings.fontSize}";
-      document-font-name = "${config.hostSettings.uiFontFamily} ${toString config.hostSettings.fontSize}";
-      monospace-font-name = "${config.hostSettings.fontFamily} ${toString config.hostSettings.fontSize}";
+      font-name = "${fonts.ui.name} ${toString fonts.size}";
+      document-font-name = "${fonts.ui.name} ${toString fonts.size}";
+      monospace-font-name = "${fonts.mono.name} ${toString fonts.size}";
     };
   };
 
   fonts.fontconfig = {
     enable = true;
     defaultFonts = {
-      monospace = [ config.hostSettings.fontFamily "Noto Color Emoji" ];
-      sansSerif = [ config.hostSettings.uiFontFamily "Noto Color Emoji" ];
+      monospace = [ fonts.mono.name "Noto Color Emoji" ];
+      sansSerif = [ fonts.ui.name "Noto Color Emoji" ];
       serif = [ "DejaVu Serif" "Noto Color Emoji" ];
       emoji = [ "Noto Color Emoji" ];
     };

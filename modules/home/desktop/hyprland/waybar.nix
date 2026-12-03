@@ -1,6 +1,6 @@
 { config, osConfig, lib, pkgs, inputs, ... }:
 let
-  s = config.hostSettings;
+  fonts = osConfig.my.appearance.fonts;
   # Only hosts with a battery run power-profiles-daemon (see hosts/laptop)
   mobile = osConfig.services.power-profiles-daemon.enable;
   mood = "${config.xdg.configHome}/waybar/mood.sh";
@@ -29,7 +29,7 @@ in
     settings.mainBar = {
       layer = "top";
       position = "top";
-      height = s.barHeight;
+      height = 2 * fonts.size + 8;
       spacing = 12;
 
       modules-left = [ "hyprland/workspaces" "custom/mood" ];
@@ -55,7 +55,7 @@ in
       };
 
       privacy = {
-        icon-size = s.fontSize;
+        icon-size = fonts.size;
         modules = [
           { type = "screenshare"; }
           { type = "audio-in"; }
@@ -133,8 +133,8 @@ in
 
     style = ''
       * {
-        font-family: "${s.fontFamily} Propo", "${s.fontFamily}";
-        font-size: ${toString s.fontSize}px;
+        font-family: "${fonts.mono.name} Propo", "${fonts.mono.name}";
+        font-size: ${toString fonts.size}px;
         min-height: 0;
         border: none;
         border-radius: 0;

@@ -10,6 +10,11 @@
 
   my.desktop = "plasma";
 
+  my.appearance.fonts = {
+    size = 13;
+    terminalSize = 13.5;
+  };
+
   services.power-profiles-daemon.enable = true;
 
   services.snapper.configs.home = {
