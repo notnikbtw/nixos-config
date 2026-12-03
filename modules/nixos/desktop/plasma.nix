@@ -1,6 +1,8 @@
 { config, lib, pkgs, ... }:
 {
   config = lib.mkIf (config.my.desktop == "plasma") {
+    home-manager.sharedModules = [ ../../home/desktop/plasma ];
+
     services.desktopManager.plasma6.enable = true;
     services.displayManager.sddm.enable = true;
 

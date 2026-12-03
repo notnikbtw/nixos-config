@@ -9,6 +9,4 @@
   system.stateVersion = "26.05";
 
   my.desktop = "plasma";
-
-  home-manager.users.nik.imports = [ ../../profiles/home/plasma.nix ];
 }

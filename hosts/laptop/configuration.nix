@@ -17,6 +17,4 @@
     TIMELINE_LIMIT_DAILY = 7;
     TIMELINE_LIMIT_WEEKLY = 0;
   };
-
-  home-manager.users.nik.imports = [ ../../profiles/home/plasma.nix ];
 }
