@@ -15,6 +15,7 @@
 
     # Services
     ../profiles/nixos/workstation.nix
+    ../modules/nixos/desktop
     ../modules/nixos/desktop/bluetooth.nix
     ../modules/nixos/services/syncthing.nix
     ../modules/nixos/docker.nix

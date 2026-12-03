@@ -4,10 +4,11 @@
     ./hardware-configuration.nix
     ./gpu.nix
     ../shared.nix
-    ../../modules/nixos/desktop/plasma.nix
   ];
 
   system.stateVersion = "26.05";
+
+  my.desktop = "plasma";
 
   home-manager.users.nik.imports = [ ../../profiles/home/plasma.nix ];
 }
