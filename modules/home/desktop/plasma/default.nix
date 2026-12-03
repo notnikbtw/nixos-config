@@ -1,44 +1,28 @@
-
-{ config, lib, pkgs, ... }:
-
-let
-  inherit (pkgs) coreutils;
-
-  snapshot = pkgs.linkFarm "plasma-settings" {
-    kcminputrc = ./kcminputrc;
-    kdeglobals = ./kdeglobals;
-    kglobalshortcutsrc = ./kglobalshortcutsrc;
-    kwinrc = ./kwinrc;
-
-    plasmarc = pkgs.replaceVars ./plasmarc {
-      configHome = config.xdg.configHome;
-    };
-  };
-in
+{ pkgs, ... }:
 {
-  home.activation.restorePlasma =
-    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      plasma_config=${lib.escapeShellArg config.xdg.configHome}
-      plasma_snapshot=${snapshot}
-      plasma_stamp=${lib.escapeShellArg "${config.xdg.stateHome}/plasma-settings"}
+  imports = [
+    ./settings.nix
+  ];
 
-      if [[ "$(${coreutils}/bin/readlink -- "$plasma_stamp" || true)" != "$plasma_snapshot" ]]; then
-        run ${coreutils}/bin/mkdir -p -- \
-          "$plasma_config" \
-          ${lib.escapeShellArg config.xdg.stateHome}
+  xdg.dataFile."color-schemes/Gruvbox.colors".source = "${pkgs.kde-gruvbox}/share/color-schemes/Gruvbox.colors";
 
-        for source in "$plasma_snapshot"/*; do
-          name="''${source##*/}"
-          target="$plasma_config/$name"
+  xdg.configFile."kxkbrc".text = ''
+    [Layout]
+    DisplayNames=,
+    LayoutList=us,ua
+    Use=true
+    VariantList=,
+  '';
 
-          if ! ${pkgs.diffutils}/bin/cmp -s -- "$source" "$target"; then
-            run ${coreutils}/bin/install \
-              --backup=numbered -m 0600 -T -- "$source" "$target"
-          fi
-        done
+  xdg.mimeApps.defaultApplications = {
+    "image/png" = [ "org.kde.gwenview.desktop" ];
+    "image/jpeg" = [ "org.kde.gwenview.desktop" ];
+    "image/gif" = [ "org.kde.gwenview.desktop" ];
+    "image/webp" = [ "org.kde.gwenview.desktop" ];
 
-        run ${coreutils}/bin/ln -sfnT -- \
-          "$plasma_snapshot" "$plasma_stamp"
-      fi
-    '';
+    "application/zip" = [ "org.kde.ark.desktop" ];
+    "application/x-tar" = [ "org.kde.ark.desktop" ];
+    "application/x-7z-compressed" = [ "org.kde.ark.desktop" ];
+    "application/x-rar" = [ "org.kde.ark.desktop" ];
+  };
 }

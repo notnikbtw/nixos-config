@@ -20,6 +20,8 @@
 
     services.blueman.enable = true;
 
+    home-manager.sharedModules = [ ../../../home/desktop/hyprland ];
+
     environment.systemPackages = with pkgs; [
       hyprlock
       awww
