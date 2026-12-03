@@ -24,7 +24,5 @@
     "application/x-tar" = [ "org.kde.ark.desktop" ];
     "application/x-7z-compressed" = [ "org.kde.ark.desktop" ];
     "application/x-rar" = [ "org.kde.ark.desktop" ];
-
-    "inode/directory" = [ "org.kde.dolphin.desktop" ];
   };
 }

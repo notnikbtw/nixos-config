@@ -1,6 +1,6 @@
 { config, lib, pkgs, ... }:
 {
-  imports = [ ./screen-capture.nix ./thunar.nix ];
+  imports = [ ./screen-capture.nix ];
 
   config = lib.mkIf (config.my.desktop == "hyprland") {
     services.greetd = {

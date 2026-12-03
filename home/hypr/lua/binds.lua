@@ -1,6 +1,7 @@
 local mainMod     = "SUPER"
 local terminal    = "kitty"
-local fileManager = "thunar"
+-- Opens the default handler for folders (my.fileManager)
+local fileManager = "xdg-open " .. os.getenv("HOME")
 local browser     = "firefox"
 local menu        = "rofi -show drun"
 local powermenu   = os.getenv("HOME") .. "/.config/rofi/powermenu.sh"
