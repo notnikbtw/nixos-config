@@ -1,9 +1,9 @@
 {
   imports = [
-    ../../../../home/hypr.nix
-    ../../../../home/waybar.nix
-    ../../../../home/dunst.nix
-    ../../../../home/rofi.nix
+    ./hypr.nix
+    ./waybar.nix
+    ./dunst.nix
+    ./rofi.nix
   ];
 
   home.pointerCursor.hyprcursor.enable = true;
