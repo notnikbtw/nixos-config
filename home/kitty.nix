@@ -1,11 +1,14 @@
-{ config, ... }:
+{ osConfig, ... }:
+let
+  fonts = osConfig.my.appearance.fonts;
+in
 {
   programs.kitty = {
     enable = true;
 
     font = {
-      name = config.hostSettings.fontFamily;
-      size = config.hostSettings.kittyFontSize;
+      name = fonts.mono.name;
+      size = fonts.terminalSize;
     };
 
     settings = {

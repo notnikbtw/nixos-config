@@ -1,4 +1,4 @@
-{ config, pkgs, hostname, ... }:
+{ config, osConfig, pkgs, hostname, ... }:
 {
   home.packages = with pkgs; [
     hyprpolkitagent
@@ -19,7 +19,7 @@
     return { name = "${config.home.pointerCursor.name}", size = ${toString config.home.pointerCursor.size} }
   '';
   xdg.configFile."hypr/fonts.conf".text = ''
-    $fontMono = ${config.hostSettings.fontFamily}
+    $fontMono = ${osConfig.my.appearance.fonts.mono.name}
   '';
   xdg.configFile."hypr/lua".source           = ./hypr/lua;
   xdg.configFile."hypr/scripts".source       = ./hypr/scripts;

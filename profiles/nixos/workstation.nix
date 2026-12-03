@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 {
   programs.dconf.enable = true;
   security.polkit.enable = true;
@@ -14,14 +14,5 @@
     alsa.support32Bit = true;
     pulse.enable = true;
     wireplumber.enable = true;
-  };
-
-  fonts = {
-    enableDefaultPackages = true;
-    packages = with pkgs; [
-      nerd-fonts.fira-code
-      noto-fonts
-      noto-fonts-color-emoji
-    ];
   };
 }

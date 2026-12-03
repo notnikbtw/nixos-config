@@ -1,8 +1,11 @@
-{ config, ... }:
+{ osConfig, ... }:
+let
+  fonts = osConfig.my.appearance.fonts;
+in
 {
   xdg.configFile."rofi/font.rasi".text = ''
     * {
-        font: "${config.hostSettings.fontFamily} ${toString config.hostSettings.fontSize}";
+        font: "${fonts.mono.name} ${toString fonts.size}";
     }
   '';
 

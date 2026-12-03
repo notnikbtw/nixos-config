@@ -1,13 +1,13 @@
-{ config, ... }:
+{ osConfig, ... }:
 let
-  s = config.hostSettings;
+  fonts = osConfig.my.appearance.fonts;
 in
 {
   services.dunst = {
     enable = true;
     settings = {
       global = {
-        font = "${s.fontFamily} ${toString s.fontSize}";
+        font = "${fonts.mono.name} ${toString fonts.size}";
         origin = "top-right";
         offset = "(10, 10)";
         width = 360;
