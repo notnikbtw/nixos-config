@@ -1,18 +1,20 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 {
-  services.desktopManager.plasma6.enable = true;
-  services.displayManager.sddm.enable = true;
+  config = lib.mkIf (config.my.desktop == "plasma") {
+    services.desktopManager.plasma6.enable = true;
+    services.displayManager.sddm.enable = true;
 
-  programs.kde-pim.enable = false;
+    programs.kde-pim.enable = false;
 
-  environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    konsole
-    kate
-    elisa
-    okular
-    khelpcenter
-    krdp
-    discover
-    plasma-workspace-wallpapers
-  ];
+    environment.plasma6.excludePackages = with pkgs.kdePackages; [
+      konsole
+      kate
+      elisa
+      okular
+      khelpcenter
+      krdp
+      discover
+      plasma-workspace-wallpapers
+    ];
+  };
 }
