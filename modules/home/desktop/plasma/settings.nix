@@ -8,10 +8,6 @@ let
     kdeglobals = ./kdeglobals;
     kglobalshortcutsrc = ./kglobalshortcutsrc;
     kwinrc = ./kwinrc;
-
-    plasmarc = pkgs.replaceVars ./plasmarc {
-      configHome = config.xdg.configHome;
-    };
   };
 in
 {
