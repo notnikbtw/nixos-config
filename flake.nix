@@ -1,5 +1,5 @@
 {
-  description = "NixOS + Hyprland config (multi-host)";
+  description = "Modular multi-host NixOS config";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
