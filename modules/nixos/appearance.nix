@@ -26,6 +26,21 @@ in
     description = "Icon themes installed alongside the active one, selectable in settings.";
   };
 
+  options.my.appearance.cursor = lib.mkOption {
+    type = namedPackage;
+    default = {
+      name = "MeguminCursor";
+      package = pkgs.callPackage ../home/appearance/cursors/megumin-cursor.nix { };
+    };
+    description = "Cursor theme. The name is the theme's directory in share/icons.";
+  };
+
+  options.my.appearance.cursorSize = lib.mkOption {
+    type = lib.types.int;
+    default = 32;
+    description = "Cursor size in pixels.";
+  };
+
   options.my.appearance.fonts = {
     mono = lib.mkOption {
       type = namedPackage;

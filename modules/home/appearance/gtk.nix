@@ -14,14 +14,8 @@ in
     enable = true;
     gtk.enable = true;
     x11.enable = true;
-    name = "MeguminCursor";
-    package = pkgs.runCommand "megumin-cursor" { } ''
-      mkdir -p $out/share/icons
-      cp -r ${./cursors/MeguminCursor} $out/share/icons/MeguminCursor
-      chmod -R u+w $out/share/icons/MeguminCursor
-      sed -i '/^Inherits=/d' $out/share/icons/MeguminCursor/index.theme
-    '';
-    size = 32;
+    inherit (osConfig.my.appearance.cursor) name package;
+    size = osConfig.my.appearance.cursorSize;
   };
 
   home.packages = with pkgs; [
