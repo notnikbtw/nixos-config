@@ -7,7 +7,6 @@
     ./zsh.nix
     ./tmux.nix
     ./starship.nix
-    ../modules/home/appearance
     ./btop.nix
     ./firefox.nix
     ./fastfetch.nix

@@ -64,12 +64,16 @@ in
     };
   };
 
-  config.fonts = {
-    enableDefaultPackages = true;
-    packages = [
-      cfg.fonts.mono.package
-      cfg.fonts.ui.package
-      pkgs.noto-fonts-color-emoji
-    ];
+  config = {
+    home-manager.sharedModules = [ ../home/appearance ];
+
+    fonts = {
+      enableDefaultPackages = true;
+      packages = [
+        cfg.fonts.mono.package
+        cfg.fonts.ui.package
+        pkgs.noto-fonts-color-emoji
+      ];
+    };
   };
 }
