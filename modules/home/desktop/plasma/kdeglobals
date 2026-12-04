@@ -94,9 +94,6 @@ ForegroundVisited=127,140,141
 ColorScheme=Gruvbox
 ColorSchemeHash=a227c812f543d91ec55057edac6853121561dbf3
 
-[Icons]
-Theme=Papirus-Dark
-
 [KDE]
 LookAndFeelPackage=org.kde.breezedark.desktop
 contrast=4
