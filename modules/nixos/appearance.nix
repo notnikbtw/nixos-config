@@ -1,8 +1,8 @@
 { config, lib, pkgs, ... }:
 let
   cfg = config.my.appearance;
+  themesDir = ../home/appearance/themes;
 
-  # A font or theme: the name programs refer to, plus the package providing it
   namedPackage = lib.types.submodule {
     options = {
       name = lib.mkOption { type = lib.types.str; };
@@ -11,6 +11,19 @@ let
   };
 in
 {
+  options.my.appearance.theme = lib.mkOption {
+    type = lib.types.enum (lib.attrNames (lib.filterAttrs (_: type: type == "directory") (builtins.readDir themesDir)));
+    default = "gruvbox";
+    description = "Color theme: terminal and app configs, wallpapers, GTK theme and KDE color scheme.";
+  };
+
+  options.my.appearance.themeSettings = lib.mkOption {
+    type = lib.types.attrs;
+    readOnly = true;
+    internal = true;
+    description = "The selected theme's folder (path) and its theme.nix values.";
+  };
+
   options.my.appearance.icons = lib.mkOption {
     type = namedPackage;
     default = {
@@ -65,6 +78,10 @@ in
   };
 
   config = {
+    my.appearance.themeSettings =
+      let path = themesDir + "/${cfg.theme}";
+      in import (path + "/theme.nix") { inherit pkgs; } // { inherit path; };
+
     home-manager.sharedModules = [ ../home/appearance ];
 
     fonts = {

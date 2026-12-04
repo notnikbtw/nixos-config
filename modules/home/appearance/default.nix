@@ -1,10 +1,14 @@
-{ config, osConfig, pkgs, ... }:
+{ config, osConfig, lib, pkgs, ... }:
 let
   cursor = config.home.pointerCursor;
   fonts = osConfig.my.appearance.fonts;
   icons = osConfig.my.appearance.icons;
-  theme = "${./themes/gruvbox}";
-  gtkSettings = builtins.readFile ./themes/gruvbox/gtk3.ini + ''
+  themeSettings = osConfig.my.appearance.themeSettings;
+  theme = "${themeSettings.path}";
+  gtkSettings = ''
+    [Settings]
+    gtk-theme-name=${themeSettings.gtk.name}
+    gtk-application-prefer-dark-theme=${lib.boolToString themeSettings.dark}
     gtk-icon-theme-name=${icons.name}
     gtk-cursor-theme-name=${cursor.name}
     gtk-cursor-theme-size=${toString cursor.size}
@@ -20,7 +24,7 @@ in
   };
 
   home.packages = with pkgs; [
-    gruvbox-gtk-theme
+    themeSettings.gtk.package
     icons.package
     adwaita-icon-theme
   ] ++ osConfig.my.appearance.extraIconThemes;
@@ -30,7 +34,8 @@ in
       icon-theme = icons.name;
       cursor-theme = cursor.name;
       cursor-size = cursor.size;
-      color-scheme = "prefer-dark";
+      gtk-theme = themeSettings.gtk.name;
+      color-scheme = if themeSettings.dark then "prefer-dark" else "default";
       font-name = "${fonts.ui.name} ${toString fonts.size}";
       document-font-name = "${fonts.ui.name} ${toString fonts.size}";
       monospace-font-name = "${fonts.mono.name} ${toString fonts.size}";

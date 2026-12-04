@@ -1,33 +1,11 @@
-{ osConfig, lib, pkgs, ... }:
+{ osConfig, ... }:
 let
-  kwriteconfig = "${pkgs.kdePackages.kconfig}/bin/kwriteconfig6";
-  appearance = osConfig.my.appearance;
-  inherit (appearance) fonts;
-
-  # Qt font string: family, point size, then Qt's defaults (normal weight, no style)
-  qtFont = font: "${font.name},${toString fonts.size},-1,5,400,0,0,0,0,0,0,0,0,0,0,1";
-  ui = lib.escapeShellArg (qtFont fonts.ui);
-  mono = lib.escapeShellArg (qtFont fonts.mono);
+  scheme = osConfig.my.appearance.themeSettings.kdeColorScheme;
 in
 {
-  imports = [
-    ./settings.nix
-  ];
-
-  # Runs after the settings snapshot is restored, so these values win over it
-  home.activation.plasmaAppearance = lib.hm.dag.entryAfter [ "writeBoundary" "restorePlasma" ] ''
-    run ${kwriteconfig} --file kdeglobals --group Icons --key Theme ${lib.escapeShellArg appearance.icons.name}
-    run ${kwriteconfig} --file kcminputrc --group Mouse --key cursorTheme ${lib.escapeShellArg appearance.cursor.name}
-    run ${kwriteconfig} --file kcminputrc --group Mouse --key cursorSize ${toString appearance.cursorSize}
-
-    run ${kwriteconfig} --file kdeglobals --group General --key font ${ui}
-    run ${kwriteconfig} --file kdeglobals --group General --key menuFont ${ui}
-    run ${kwriteconfig} --file kdeglobals --group General --key toolBarFont ${ui}
-    run ${kwriteconfig} --file kdeglobals --group WM --key activeFont ${ui}
-    run ${kwriteconfig} --file kdeglobals --group General --key fixed ${mono}
-  '';
-
-  xdg.dataFile."color-schemes/Gruvbox.colors".source = "${pkgs.kde-gruvbox}/share/color-schemes/Gruvbox.colors";
+  # Plasma itself is configured in System Settings; this only makes the
+  # theme's color scheme available there
+  xdg.dataFile."color-schemes/${scheme.name}.colors".source = scheme.file;
 
   xdg.configFile."kxkbrc".text = ''
     [Layout]
