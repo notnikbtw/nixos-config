@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 
 THEMES_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/themes"
+WALLPAPERS_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/wallpapers"
 ROFI_THEME="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/wallpapers.rasi"
 CURRENT="$THEMES_DIR/current-wallpaper.png"
 
 wallpapers=()
 while IFS= read -r -d '' file; do
     wallpapers+=("$file")
-done < <(find -L "$HOME/Pictures/Wallpapers" "$THEMES_DIR/current/wallpapers" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0 2>/dev/null | sort -z)
+done < <(find -L "$HOME/Pictures/Wallpapers" "$WALLPAPERS_DIR" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0 2>/dev/null | sort -z)
 
 if [ ${#wallpapers[@]} -eq 0 ]; then
     notify-send -u low -a "Wallpaper" "No wallpapers found" "Add images to ~/Pictures/Wallpapers" 2>/dev/null || true

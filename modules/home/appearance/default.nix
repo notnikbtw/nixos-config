@@ -3,6 +3,7 @@ let
   cursor = config.home.pointerCursor;
   fonts = osConfig.my.appearance.fonts;
   icons = osConfig.my.appearance.icons;
+  theme = "${./themes/gruvbox}";
   gtkSettings = builtins.readFile ./themes/gruvbox/gtk3.ini + ''
     gtk-icon-theme-name=${icons.name}
     gtk-cursor-theme-name=${cursor.name}
@@ -46,7 +47,12 @@ in
     };
   };
 
-  xdg.configFile."themes/current".source = ./themes/gruvbox;
+  xdg.configFile."themes/current".source = theme;
+
+  xdg.dataFile."wallpapers" = {
+    source = "${theme}/wallpapers";
+    recursive = true;
+  };
 
   xdg.configFile."gtk-3.0/settings.ini".text = gtkSettings;
   xdg.configFile."gtk-4.0/settings.ini".text = gtkSettings;

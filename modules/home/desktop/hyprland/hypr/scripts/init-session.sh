@@ -2,7 +2,7 @@
 
 init_wallpaper() {
     if [ ! -e ~/.config/themes/current-wallpaper.png ]; then
-        ln -sfn ~/.config/themes/current/wallpapers/01-wallhaven.png ~/.config/themes/current-wallpaper.png
+        ln -sfn "${XDG_DATA_HOME:-$HOME/.local/share}/wallpapers/01-wallhaven.png" ~/.config/themes/current-wallpaper.png
     fi
 }
 
