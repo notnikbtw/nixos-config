@@ -5,43 +5,53 @@
 </a>
 
 [![NixOS Unstable](https://img.shields.io/badge/NixOS-unstable-blue.svg?logo=nixos&logoColor=white)](https://nixos.org)
-[![WM - Hyprland](https://img.shields.io/badge/WM-Hyprland-58E6D9.svg?logo=hyprland&logoColor=black)](https://hyprland.org)
 [![License - MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-My personal modular NixOS configuration for desktop and laptop running Hyprland
-
-## Hosts
-
-| Host      | Hardware                                      | Profile Details |
-|-----------|-----------------------------------------------|-----------------|
-| `laptop`  | Lenovo IdeaPad 5 Pro (Ryzen 5000 / RTX 3050M) | 2.5K 120Hz, battery profiles, scaled UI |
-| `desktop` | Intel i5 / RTX 3080                           | 2x 1440p @ 165Hz, compact UI |
+My personal modular NixOS configuration for desktop and laptop
 
 ## Stack
 
-- **Login & Session:** greetd + tuigreet
-- **Window Manager:** Hyprland (Lua config)
-- **Status Bar:** Waybar
-- **Notifications:** Dunst
-- **Application Launcher & Hub:** Rofi Wayland
-- **Screen Locker & Idle:** Hyprlock + Hypridle
-- **Terminal:** Kitty (GPU-accelerated, FiraCode Nerd Font)
+- **Desktop:** KDE Plasma / Hyprland
+- **File Manager:** Dolphin (path bar, hidden files, thumbnails)
+- **Terminal:** Kitty
 - **Shell & Prompt:** Zsh + Starship
-- **Multiplexer:** Tmux (truecolor, manual session management via `ta` / `tls`)
-- **Capture:** Grim, Slurp and Swappy
+- **Multiplexer:** Tmux
 - **Storage:** Btrfs on LUKS (zstd compression, `noatime`, monthly scrub), Snapper snapshots of `/home`, zram swap
-- **Wallpaper Daemon:** `awww`
-- **Theming:** Gruvbox, applied declaratively across GTK, Qt, Kitty, Waybar, Dunst, Starship, Btop, Rofi, and Hyprland
 
-## Declarative Per-Host UI Scaling
+## Choosing Features per Host
 
-- `home/settings.nix` defines the font families (`fontFamily`, `uiFontFamily`) and the size profiles (`profiles.desktop`, `profiles.laptop`).
-- Home Manager selects a profile based on the hostname and passes the fonts and sizes to programs such as Kitty and Rofi, etc., so font names are specified in only one place.
-- Other per-host differences live in `hosts/<hostname>/`
+Each host sets options in `hosts/<hostname>/configuration.nix`. Everything has a default except the desktop:
+
+```nix
+my.desktop = "plasma";              # required: "plasma" or "hyprland"
+my.fileManager = "dolphin";         # default
+
+my.appearance = {
+  theme = "gruvbox";                # any folder in modules/home/appearance/themes/
+  fonts.size = 13;                  # UI font size (default 11)
+  fonts.terminalSize = 13.5;        # Kitty font size (default 12)
+  cursorSize = 32;
+};
+```
+
+## Project Structure
+
+```
+hosts/<hostname>/        hardware, stateVersion and the host's my.* choices
+hosts/shared.nix         modules every host imports
+modules/nixos/           NixOS modules; feature modules define my.* options
+  desktop/               my.desktop: plasma.nix, hyprland/
+  file-manager/          my.fileManager: dolphin.nix
+  appearance.nix         my.appearance
+modules/home/            Home Manager parts of those features (attached by the NixOS module)
+profiles/nixos/          package sets: cli, development, desktop-apps, workstation
+home/                    user programs: kitty, zsh, tmux, nvim, firefox, ...
+users/                   user accounts
+```
 
 ## Storage & Snapshots
 
-Defined in [`modules/filesystems.nix`](modules/filesystems.nix): `compress=zstd` and `noatime` on `/`, `/home` and `/nix`, a monthly `btrfs scrub` (`sudo btrfs scrub status /`), and hourly read-only Snapper snapshots of `/home`. A daily cleanup keeps:
+Defined in [`modules/nixos/btrfs-snapper.nix`](modules/nixos/btrfs-snapper.nix): `compress=zstd` and `noatime` on `/`, `/home` and `/nix`, a monthly `btrfs scrub` (`sudo btrfs scrub status /`), and hourly read-only Snapper snapshots of `/home`. A daily cleanup keeps:
 
 | Host | Hourly | Daily | Weekly | Goes back |
 |---|---|---|---|---|
@@ -84,20 +94,17 @@ Defined in [`home/zsh.nix`](home/zsh.nix):
 | `ollama <command>` | Starts the Ollama container (NVIDIA GPU, API on `127.0.0.1:11434`) and runs the command |
 | `ollama-stop` | Stops the container and frees GPU VRAM |
 
-Roll back to the previous generation with `sudo nixos-rebuild switch --rollback`.
-
-Garbage collection is handled by `nh clean` (weekly, keeps the last 5 generations) instead of `nix.gc`. Run `nh clean all --keep 5` to clean manually.
-
 ## Installing on a New Machine
 
 1. Clone the repository:
    ```bash
    nix-shell -p git --run "git clone https://github.com/notnikbtw/nixos-config.git ~/.config/nixos"
    ```
-2. Create `hosts/<hostname>/` with a `configuration.nix` and `gpu.nix` (copy an existing host), and register it in `flake.nix`:
+2. Create `hosts/<hostname>/` with a `configuration.nix` and `gpu.nix` (copy an existing host), pick the options (see [Choosing Features per Host](#choosing-features-per-host)), and register the host in `flake.nix`:
    ```nix
    <hostname> = mkHost { hostname = "<hostname>"; };
    ```
+   Keep `system.stateVersion` at the NixOS version the machine was first installed with.
 3. Generate the hardware configuration (disks, LUKS, kernel modules) and add the new files to git, since flakes only see tracked files:
    ```bash
    cd ~/.config/nixos
@@ -106,9 +113,9 @@ Garbage collection is handled by `nh clean` (weekly, keeps the last 5 generation
    ```
 4. Build and activate (flakes are not enabled yet on a fresh install):
    ```bash
-   sudo env NIX_CONFIG="experimental-features = nix-command flakes" nixos-rebuild switch --flake ~/.config/nixos#<hostname>
+   sudo env NIX_CONFIG="experimental-features = nix-command flakes" nixos-rebuild boot --flake ~/.config/nixos#<hostname>
    ```
-5. Log out and back in so the Hyprland session and portals start. `/home/.snapshots` is created automatically; exclude Steam games before the first snapshots if needed (see [Storage & Snapshots](#storage--snapshots)).
+5. Reboot, log in, and set up Plasma in System Settings (color scheme, icons, cursor, fonts, shortcuts). `/home/.snapshots` is created automatically; exclude Steam games before the first snapshots if needed (see [Storage & Snapshots](#storage--snapshots))
 
 ## Contributing
 
@@ -118,4 +125,4 @@ Feel free to steal any scripts, modules, or keybindings for your own configurati
 
 ## License
 
-Distributed under the MIT License. See [LICENSE](LICENSE) for details.
+Distributed under the MIT License. See [LICENSE](LICENSE) for details
