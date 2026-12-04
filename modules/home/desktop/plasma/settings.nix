@@ -5,7 +5,6 @@ let
   inherit (pkgs) coreutils;
 
   snapshot = pkgs.linkFarm "plasma-settings" {
-    kcminputrc = ./kcminputrc;
     kdeglobals = ./kdeglobals;
     kglobalshortcutsrc = ./kglobalshortcutsrc;
     kwinrc = ./kwinrc;
