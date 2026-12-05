@@ -26,6 +26,7 @@
     description = "Create /home/.snapshots subvolume for snapper";
     wantedBy = [ "multi-user.target" ];
     after = [ "local-fs.target" ];
+    unitConfig.RequiresMountsFor = "/home";
     before = [ "snapper-timeline.service" ];
     unitConfig.ConditionPathExists = "!/home/.snapshots";
     serviceConfig.Type = "oneshot";

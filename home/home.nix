@@ -11,6 +11,7 @@
     ./firefox.nix
     ./fastfetch.nix
     ./nvim.nix
+    ./direnv.nix
   ];
 
   xdg.mimeApps = {
