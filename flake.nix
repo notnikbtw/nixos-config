@@ -9,14 +9,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-
-    llm-agents.url = "github:numtide/llm-agents.nix";
-
-    waybar = {
-      url = "github:Alexays/Waybar";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs = { self, nixpkgs, home-manager, nixos-hardware, ... }@inputs:
@@ -35,7 +33,6 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
-            home-manager.overwriteBackup = true;
             home-manager.extraSpecialArgs = { inherit inputs hostname; };
           }
         ];

@@ -1,4 +1,4 @@
-{ config, osConfig, lib, pkgs, inputs, ... }:
+{ config, osConfig, lib, pkgs, ... }:
 let
   fonts = osConfig.my.appearance.fonts;
   # Only hosts with a battery run power-profiles-daemon (see hosts/laptop)
@@ -20,10 +20,6 @@ in
 
   programs.waybar = {
     enable = true;
-    package = inputs.waybar.packages.${pkgs.stdenv.hostPlatform.system}.waybar.overrideAttrs (old: {
-      doCheck = false;
-      mesonFlags = old.mesonFlags ++ [ "-Dtests=disabled" ];
-    });
     systemd.enable = true;
 
     settings.mainBar = {
