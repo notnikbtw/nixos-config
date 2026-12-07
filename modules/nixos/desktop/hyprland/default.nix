@@ -20,6 +20,13 @@
 
     services.blueman.enable = true;
 
+    services.gvfs.enable = true;
+
+    systemd.services = lib.mapAttrs' (name: _:
+      lib.nameValuePair "home-manager-${name}" {
+        environment.GIO_USE_VFS = "local";
+      }) config.home-manager.users;
+
     home-manager.sharedModules = [ ../../../home/desktop/hyprland ];
 
     environment.systemPackages = with pkgs; [
@@ -36,6 +43,7 @@
       pavucontrol
       file-roller
       loupe
+      glib
     ];
 
     # Without UWSM nothing activates graphical-session.target, which

@@ -7,7 +7,7 @@ init_wallpaper() {
 }
 
 start_daemons() {
-    if ! pidof awww-daemon >/dev/null; then
+    if ! awww query >/dev/null 2>&1; then
         awww-daemon &
         sleep 0.4
     fi

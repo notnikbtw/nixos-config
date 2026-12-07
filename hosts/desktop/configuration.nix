@@ -8,5 +8,5 @@
 
   system.stateVersion = "26.05";
 
-  my.desktop = "plasma";
+  my.desktop = "hyprland";
 }
