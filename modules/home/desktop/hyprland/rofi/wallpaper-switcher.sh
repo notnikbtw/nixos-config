@@ -60,7 +60,8 @@ fi
 
 ln -sfn "$SELECTED" "$CURRENT"
 
-if ! pgrep -x awww-daemon >/dev/null 2>&1; then
+# pgrep misses the NixOS wrapper (.awww-daemon-wrapped); ask the daemon instead
+if ! awww query >/dev/null 2>&1; then
     awww-daemon &
     sleep 0.3
 fi
