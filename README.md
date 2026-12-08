@@ -11,8 +11,10 @@ My personal modular NixOS configuration for desktop and laptop
 
 ## Stack
 
-- **Desktop:** KDE Plasma / Hyprland
+- **Desktop:** Hyprland on both hosts (KDE Plasma is still available via `my.desktop`)
+- **Session:** tuigreet, Waybar, Rofi, Dunst, Hyprlock, Hypridle, awww wallpapers
 - **File Manager:** Dolphin (path bar, hidden files, thumbnails)
+- **Apps:** Firefox, Zed, Loupe, mpv, File Roller
 - **Terminal:** Kitty
 - **Shell & Prompt:** Zsh + Starship
 - **Multiplexer:** Tmux
@@ -23,7 +25,7 @@ My personal modular NixOS configuration for desktop and laptop
 Each host sets options in `hosts/<hostname>/configuration.nix`. Everything has a default except the desktop:
 
 ```nix
-my.desktop = "plasma";              # required: "plasma" or "hyprland"
+my.desktop = "hyprland";            # required: "hyprland" or "plasma"
 my.fileManager = "dolphin";         # default
 
 my.appearance = {
@@ -115,7 +117,7 @@ Defined in [`home/zsh.nix`](home/zsh.nix):
    ```bash
    sudo env NIX_CONFIG="experimental-features = nix-command flakes" nixos-rebuild boot --flake ~/.config/nixos#<hostname>
    ```
-5. Reboot, log in, and set up Plasma in System Settings (color scheme, icons, cursor, fonts, shortcuts). `/home/.snapshots` is created automatically; exclude Steam games before the first snapshots if needed (see [Storage & Snapshots](#storage--snapshots))
+5. Reboot and log in through tuigreet, which starts Hyprland. Monitors and host-specific binds live in `modules/home/desktop/hyprland/hypr/lua/hosts/<hostname>.lua`. `/home/.snapshots` is created automatically; exclude Steam games before the first snapshots if needed (see [Storage & Snapshots](#storage--snapshots))
 
 ## Contributing
 

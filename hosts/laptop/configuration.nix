@@ -8,7 +8,7 @@
 
   system.stateVersion = "26.05";
 
-  my.desktop = "plasma";
+  my.desktop = "hyprland";
 
   my.appearance.fonts = {
     size = 13;
