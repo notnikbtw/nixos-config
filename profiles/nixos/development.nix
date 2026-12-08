@@ -2,7 +2,6 @@
 {
   environment.systemPackages = (with pkgs; [
     vscode
-    zed-editor
     go
     nodejs_24
     pnpm

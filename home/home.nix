@@ -12,6 +12,7 @@
     ./fastfetch.nix
     ./nvim.nix
     ./direnv.nix
+    ./zed.nix
   ];
 
   xdg.mimeApps = {
@@ -23,7 +24,12 @@
       "audio/mpeg" = [ "mpv.desktop" ];
       "audio/flac" = [ "mpv.desktop" ];
       "application/pdf" = [ "firefox.desktop" ];
-      "text/plain" = [ "code.desktop" ];
+      # Explicit, otherwise firefox-secondary (which also declares text/html) can win
+      "text/html" = [ "firefox.desktop" ];
+      "application/xhtml+xml" = [ "firefox.desktop" ];
+      "x-scheme-handler/http" = [ "firefox.desktop" ];
+      "x-scheme-handler/https" = [ "firefox.desktop" ];
+      "text/plain" = [ "dev.zed.Zed.desktop" ];
     };
   };
 }
