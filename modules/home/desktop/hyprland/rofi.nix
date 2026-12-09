@@ -1,11 +1,16 @@
 { osConfig, ... }:
 let
-  fonts = osConfig.my.appearance.fonts;
+  inherit (osConfig.my.appearance) fonts icons;
 in
 {
   xdg.configFile."rofi/font.rasi".text = ''
     * {
         font: "${fonts.mono.name} ${toString fonts.size}";
+    }
+  '';
+  xdg.configFile."rofi/icons.rasi".text = ''
+    configuration {
+        icon-theme: "${icons.name}";
     }
   '';
 
@@ -35,4 +40,3 @@ in
     executable = true;
   };
 }
-

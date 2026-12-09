@@ -1,9 +1,9 @@
 @import "~/.config/themes/current/colors.rasi"
 @import "~/.config/rofi/font.rasi"
+@import "~/.config/rofi/icons.rasi"
 
 configuration {
     show-icons: true;
-    icon-theme: "Papirus-Dark";
     drun-display-format: "{name}";
 }
 
