@@ -22,6 +22,9 @@
 
     services.gvfs.enable = true;
 
+    services.gnome.gnome-keyring.enable = true;
+    security.pam.services.greetd.enableGnomeKeyring = true;
+
     systemd.services = lib.mapAttrs' (name: _:
       lib.nameValuePair "home-manager-${name}" {
         environment.GIO_USE_VFS = "local";

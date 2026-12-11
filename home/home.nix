@@ -21,6 +21,8 @@
       "video/mp4" = [ "mpv.desktop" ];
       "video/x-matroska" = [ "mpv.desktop" ];
       "video/webm" = [ "mpv.desktop" ];
+      "video/quicktime" = [ "mpv.desktop" ]; # .mov, phone videos
+      "video/x-msvideo" = [ "mpv.desktop" ]; # .avi
       "audio/mpeg" = [ "mpv.desktop" ];
       "audio/flac" = [ "mpv.desktop" ];
       "application/pdf" = [ "firefox.desktop" ];
