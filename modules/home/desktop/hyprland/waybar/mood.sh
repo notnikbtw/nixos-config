@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 offset_file="${XDG_RUNTIME_DIR:-/tmp}/waybar-mood-offset"
+mode="${1:-}"
 
 if [ "${1:-}" = "next" ]; then
     echo $(( $(cat "$offset_file" 2>/dev/null || echo 0) + 1 )) > "$offset_file"
@@ -8,10 +9,17 @@ if [ "${1:-}" = "next" ]; then
     exit 0
 fi
 
-cute=(":3" ">⩊<" "(⸝⸝0⸝⸝0⸝⸝)" "(⸝⸝⩌ ⤙ ⩌⸝⸝)" "ᗜ⩊ᗜ" "Meow :3" "(=^･ω･^=)" "ฅ^•ﻌ•^ฅ" "₍^. .^₎⟆" "(◕‿◕)" "(◠‿◠)")
-sleepy=("(-_-) zzZ" "(ᴗ˳ᴗ) zzZ" "(˘ω˘) zzZ" "(=ᴗ˳ᴗ=) zzZ" "(︶｡︶✽)" "(っ- ‸ - ς)" "ᶻ (ᴗ_ᴗ)")
+cute=(":3" ">⩊<" "(⸝⸝0⸝⸝0⸝⸝)" "(⸝⸝⩌ ⤙ ⩌⸝⸝)" "ᗜ⩊ᗜ" "Meow :3" "(=^･ω･^=)" "ฅ^•ﻌ•^ฅ" "₍^. .^₎⟆")
+sleepy=("(-_-) zzZ" "(ᴗ˳ᴗ) zzZ" "(˘ω˘) zzZ" "(=ᴗ˳ᴗ=) zzZ" "(っ- ‸ - ς)" "ᶻ (ᴗ_ᴗ)")
 
-out() { printf '{"text":"%s","tooltip":"%s","class":"%s"}\n' "$1" "$2" "$3"; }
+# `mood.sh text` prints only the face, escaped for pango markup (hyprlock)
+out() {
+    if [ "$mode" = "text" ]; then
+        printf '%s\n' "$1" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'
+    else
+        printf '{"text":"%s","tooltip":"%s","class":"%s"}\n' "$1" "$2" "$3"
+    fi
+}
 
 pick() {
     local -n faces=$1

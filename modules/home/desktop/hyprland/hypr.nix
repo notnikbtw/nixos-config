@@ -4,6 +4,7 @@
     hyprpolkitagent
     cliphist
     wl-clipboard
+    pipes-rs # used by hypr/scripts/screensaver.sh
   ];
 
   services.hypridle.enable = true;

@@ -39,7 +39,7 @@ in
         all-outputs = true;
         sort-by-number = true;
         format = "{icon}";
-        format-icons = { active = "󰊠"; } // lib.genAttrs (map toString (lib.range 1 10)) (n: n);
+        format-icons = { active = ""; } // lib.genAttrs (map toString (lib.range 1 10)) (n: n);
         persistent-workspaces = lib.genAttrs (map toString (lib.range 1 5)) (_: [ ]);
       };
 
