@@ -4,6 +4,7 @@
     ./waybar.nix
     ./dunst.nix
     ./rofi.nix
+    ./satty.nix
   ];
 
   home.pointerCursor.hyprcursor.enable = true;

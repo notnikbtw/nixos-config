@@ -43,7 +43,9 @@
       brightnessctl
       playerctl
       networkmanagerapplet
+      networkmanager_dmenu
       pavucontrol
+      wdisplays
       file-roller
       loupe
       glib

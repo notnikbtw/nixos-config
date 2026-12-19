@@ -8,6 +8,7 @@
     libreoffice
     anki
     krita
+    metadata-cleaner
 
     libnotify
     syncthingtray

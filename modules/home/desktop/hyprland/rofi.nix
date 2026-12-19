@@ -39,4 +39,18 @@ in
     source = ./rofi/hub.sh;
     executable = true;
   };
+  xdg.configFile."networkmanager-dmenu/config.ini".text = ''
+    [dmenu]
+    dmenu_command = rofi -dmenu -i
+    highlight = True
+    wifi_icons = 󰤯󰤟󰤢󰤥󰤨
+    format = {icon}  {name}  {sec}
+
+    [dmenu_passphrase]
+    obscure = True
+
+    [editor]
+    gui_if_available = True
+    gui = nm-connection-editor
+  '';
 }

@@ -12,17 +12,21 @@ local ocrScript         = os.getenv("HOME") .. "/.config/hypr/scripts/ocr-extrac
 local calcScript        = os.getenv("HOME") .. "/.config/rofi/calc.sh"
 local clipboardScript   = os.getenv("HOME") .. "/.config/rofi/clipboard.sh"
 
+local screenshot = os.getenv("HOME") .. "/.config/hypr/scripts/screenshot.sh"
+
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + grave", hl.dsp.workspace.toggle_special("scratchpad"))
-hl.bind(mainMod .. " + SHIFT + grave", hl.dsp.window.move({ workspace = "special:scratchpad" }))
+hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("scratchpad"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:scratchpad" }))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.kill())
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(browser .. " -P secondary --no-remote"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd(terminal .. " -e yazi"))
-hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen())
+hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized" }))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + P", hl.dsp.window.pin())
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(clipboardScript))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(calcScript))
 hl.bind("XF86Calculator", hl.dsp.exec_cmd(calcScript), { locked = true })
@@ -35,6 +39,9 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(wallpaperSwitcher))
 hl.bind(mainMod .. " + backslash", hl.dsp.layout("togglesplit"))
 
 hl.bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
+
+hl.bind(mainMod .. " + Tab", hl.dsp.window.cycle_next({ next = true }))
+hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.window.cycle_next({ next = false }))
 
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
@@ -50,47 +57,6 @@ hl.bind(mainMod .. " + CTRL + H", hl.dsp.layout("splitratio -0.05"), { repeating
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.layout("splitratio +0.05"), { repeating = true })
 hl.bind(mainMod .. " + CTRL + K", hl.dsp.layout("splitratio -0.05"), { repeating = true })
 hl.bind(mainMod .. " + CTRL + J", hl.dsp.layout("splitratio +0.05"), { repeating = true })
-
-hl.bind(mainMod .. " + CTRL + Left", hl.dsp.layout("splitratio -0.05"), { repeating = true })
-hl.bind(mainMod .. " + CTRL + Right", hl.dsp.layout("splitratio +0.05"), { repeating = true })
-hl.bind(mainMod .. " + CTRL + Up", hl.dsp.layout("splitratio -0.05"), { repeating = true })
-hl.bind(mainMod .. " + CTRL + Down", hl.dsp.layout("splitratio +0.05"), { repeating = true })
-
-hl.bind(mainMod .. " + R", function()
-  hl.notification.create({ text = "Resize Mode (HJKL / Arrows / Esc to exit)", time = 2000 })
-  hl.dispatch(hl.dsp.submap("resize"))
-end)
-
-hl.define_submap("resize", function()
-  hl.bind("h", hl.dsp.layout("splitratio -0.05"), { repeating = true })
-  hl.bind("l", hl.dsp.layout("splitratio +0.05"), { repeating = true })
-  hl.bind("k", hl.dsp.layout("splitratio -0.05"), { repeating = true })
-  hl.bind("j", hl.dsp.layout("splitratio +0.05"), { repeating = true })
-
-  hl.bind("H", hl.dsp.layout("splitratio -0.05"), { repeating = true })
-  hl.bind("L", hl.dsp.layout("splitratio +0.05"), { repeating = true })
-  hl.bind("K", hl.dsp.layout("splitratio -0.05"), { repeating = true })
-  hl.bind("J", hl.dsp.layout("splitratio +0.05"), { repeating = true })
-
-  hl.bind("Left", hl.dsp.layout("splitratio -0.05"), { repeating = true })
-  hl.bind("Right", hl.dsp.layout("splitratio +0.05"), { repeating = true })
-  hl.bind("Up", hl.dsp.layout("splitratio -0.05"), { repeating = true })
-  hl.bind("Down", hl.dsp.layout("splitratio +0.05"), { repeating = true })
-
-  hl.bind("Cyrillic_er", hl.dsp.layout("splitratio -0.05"), { repeating = true })
-  hl.bind("Cyrillic_de", hl.dsp.layout("splitratio +0.05"), { repeating = true })
-  hl.bind("Cyrillic_el", hl.dsp.layout("splitratio -0.05"), { repeating = true })
-  hl.bind("Cyrillic_o", hl.dsp.layout("splitratio +0.05"), { repeating = true })
-
-  local function exitSubmap()
-    hl.dispatch(hl.dsp.submap("reset"))
-    hl.notification.create({ text = "Exited resize mode", time = 1000 })
-  end
-
-  hl.bind("Escape", exitSubmap)
-  hl.bind("Return", exitSubmap)
-  hl.bind(mainMod .. " + R", exitSubmap)
-end)
 
 for i = 1, 10 do
   local key = i % 10
@@ -116,31 +82,10 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
-hl.bind("Print", function()
-    local dir = os.getenv("HOME") .. "/Pictures/Screenshots"
-    local filename = os.date("%Y-%m-%d_%H-%M-%S") .. ".png"
-    local filepath = dir .. "/" .. filename
-
-    os.execute("mkdir -p " .. dir)
-
-    local cmd = string.format(
-        'grim -g "$(slurp)" "%s" && wl-copy < "%s" && notify-send -i camera-photo "Screenshot" "Saved to the clipboard and the Screenshots folder"',
-        filepath, filepath
-    )
-
-    hl.exec_cmd(cmd)
-end)
-
-hl.bind(mainMod .. " + SHIFT + P", function()
-    local dir = os.getenv("HOME") .. "/Pictures/Screenshots"
-    os.execute("mkdir -p " .. dir)
-    hl.exec_cmd(string.format(
-        'grim -g "$(slurp)" - | swappy -f - -o "%s/$(date +%%Y-%%m-%%d_%%H-%%M-%%S).png"',
-        dir
-    ))
-end)
+-- Same flow on both: Print for keyboards that have it, Super+Shift+P for those without
+hl.bind("Print", hl.dsp.exec_cmd(screenshot))
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(screenshot))
 
 hl.bind(mainMod .. " + SHIFT + comma", hl.dsp.exec_cmd(
     'cliphist wipe && notify-send "Clipboard" "History cleared"'
 ))
-

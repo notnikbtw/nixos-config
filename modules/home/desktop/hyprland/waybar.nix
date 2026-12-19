@@ -5,9 +5,13 @@ let
   mobile = osConfig.services.power-profiles-daemon.enable;
   mood = "${config.xdg.configHome}/waybar/mood.sh";
 
+  c = osConfig.my.appearance.themeSettings.colors;
+  colorDefs = lib.concatStrings
+    (lib.mapAttrsToList (name: value: "@define-color ${name} ${value};\n") c);
+
   calendar = pkgs.writeShellScript "waybar-calendar" ''
     today=$(date +%-d)
-    body=$(cal -m | tail -n +2 | sed -E "s/(^|[^0-9])($today)([^0-9]|$)/\\1<span foreground='#fabd2f'><b>\\2<\/b><\/span>\\3/")
+    body=$(cal -m | tail -n +2 | sed -E "s/(^|[^0-9])($today)([^0-9]|$)/\\1<span foreground='${c.accent}'><b>\\2<\/b><\/span>\\3/")
     notify-send -a Calendar -t 10000 -h string:x-dunst-stack-tag:calendar \
       "$(date '+%A, %d %B %Y')" "<tt>$body</tt>"
   '';
@@ -121,13 +125,14 @@ in
         format-disabled = "󰤭";
         tooltip-format-wifi = "{essid} ({signalStrength}%)";
         tooltip-format-ethernet = "{ifname}: {ipaddr}";
-        on-click = "nm-connection-editor";
+        on-click = "networkmanager_dmenu";
+        on-click-right = "nm-connection-editor";
       };
 
       tray.spacing = 8;
     };
 
-    style = ''
+    style = colorDefs + ''
       * {
         font-family: "${fonts.mono.name} Propo", "${fonts.mono.name}";
         font-size: ${toString fonts.size}px;
@@ -137,8 +142,8 @@ in
       }
 
       window#waybar {
-        background: #1d2021;
-        color: #ebdbb2;
+        background: @base;
+        color: @text;
       }
 
       .modules-left { margin-left: 10px; }
@@ -146,32 +151,32 @@ in
 
       #workspaces button {
         padding: 0 5px;
-        color: #fbf1c7;
+        color: @textBright;
         font-weight: bold;
         background: transparent;
       }
-      #workspaces button.empty { color: #7c6f64; font-weight: normal; }
-      #workspaces button.active { color: #fbf1c7; }
-      #workspaces button.urgent { color: #fb4934; }
-      #workspaces button:hover { background: #282828; }
+      #workspaces button.empty { color: @muted; font-weight: normal; }
+      #workspaces button.active { color: @textBright; }
+      #workspaces button.urgent { color: @red; }
+      #workspaces button:hover { background: @surface; }
 
-      #clock { color: #fbf1c7; font-weight: bold; }
-      #custom-mood { color: #d3869b; }
-      #custom-mood.happy { color: #b8bb26; }
-      #custom-mood.busy { color: #fe8019; }
-      #custom-mood.sad { color: #fb4934; }
-      #custom-mood.sleepy { color: #83a598; }
-      #idle_inhibitor.activated { color: #fabd2f; }
-      #idle_inhibitor.deactivated { color: #7c6f64; }
-      #privacy-item { color: #fb4934; }
-      #wireplumber.muted, #bluetooth.off, #bluetooth.disabled, #network.disconnected, #network.disabled { color: #7c6f64; }
-      #battery.warning { color: #fe8019; }
-      #battery.critical { color: #fb4934; }
-      #battery.charging { color: #b8bb26; }
+      #clock { color: @textBright; font-weight: bold; }
+      #custom-mood { color: @purple; }
+      #custom-mood.happy { color: @green; }
+      #custom-mood.busy { color: @orange; }
+      #custom-mood.sad { color: @red; }
+      #custom-mood.sleepy { color: @blue; }
+      #idle_inhibitor.activated { color: @accent; }
+      #idle_inhibitor.deactivated { color: @muted; }
+      #privacy-item { color: @red; }
+      #wireplumber.muted, #bluetooth.off, #bluetooth.disabled, #network.disconnected, #network.disabled { color: @muted; }
+      #battery.warning { color: @orange; }
+      #battery.critical { color: @red; }
+      #battery.charging { color: @green; }
 
       tooltip {
-        background: #282828;
-        border: 1px solid #504945;
+        background: @surface;
+        border: 1px solid @border;
       }
     '';
   };

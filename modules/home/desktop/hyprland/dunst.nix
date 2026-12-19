@@ -1,6 +1,7 @@
 { osConfig, ... }:
 let
   fonts = osConfig.my.appearance.fonts;
+  c = osConfig.my.appearance.themeSettings.colors;
 in
 {
   services.dunst = {
@@ -12,7 +13,7 @@ in
         offset = "(10, 10)";
         width = 360;
         frame_width = 2;
-        frame_color = "#fabd2f";
+        frame_color = c.accent;
         separator_color = "frame";
         corner_radius = 0;
         padding = 10;
@@ -24,20 +25,20 @@ in
         mouse_right_click = "close_all";
       };
       urgency_low = {
-        background = "#1d2021";
-        foreground = "#d5c4a1";
-        frame_color = "#504945";
+        background = c.base;
+        foreground = c.textDim;
+        frame_color = c.border;
         timeout = 4;
       };
       urgency_normal = {
-        background = "#1d2021";
-        foreground = "#ebdbb2";
+        background = c.base;
+        foreground = c.text;
         timeout = 6;
       };
       urgency_critical = {
-        background = "#1d2021";
-        foreground = "#fbf1c7";
-        frame_color = "#fb4934";
+        background = c.base;
+        foreground = c.textBright;
+        frame_color = c.red;
         timeout = 0;
       };
     };

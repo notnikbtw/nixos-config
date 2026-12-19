@@ -48,6 +48,7 @@ entry {
 }
 
 listview {
+    border:    0; /* rofi's default theme draws a dashed line above the list */
     lines:     8;
     spacing:   4px;
     scrollbar: false;

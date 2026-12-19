@@ -60,7 +60,7 @@ menu_settings() {
                 exit 0
                 ;;
             *"Network"*)
-                nm-connection-editor >/dev/null 2>&1 &
+                networkmanager_dmenu >/dev/null 2>&1 &
                 exit 0
                 ;;
             *"Displays"*)
@@ -97,9 +97,7 @@ main_menu() {
                 exit 0
                 ;;
             *"Screenshot"*)
-                local dir="$HOME/Pictures/Screenshots"
-                mkdir -p "$dir"
-                grim -g "$(slurp)" - | swappy -f - -o "$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
+                "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/screenshot.sh"
                 exit 0
                 ;;
             *"Power"*)

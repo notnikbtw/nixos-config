@@ -1,4 +1,4 @@
-{ config, osConfig, pkgs, hostname, ... }:
+{ config, osConfig, lib, pkgs, hostname, ... }:
 {
   home.packages = with pkgs; [
     hyprpolkitagent
@@ -19,6 +19,9 @@
   xdg.configFile."hypr/cursor.lua".text = ''
     return { name = "${config.home.pointerCursor.name}", size = ${toString config.home.pointerCursor.size} }
   '';
+  # Theme palette as a Lua table: { ["accent"] = "#fabd2f", ... }
+  xdg.configFile."hypr/colors.lua".text =
+    "return " + lib.generators.toLua { } osConfig.my.appearance.themeSettings.colors;
   xdg.configFile."hypr/fonts.conf".text = ''
     $fontMono = ${osConfig.my.appearance.fonts.mono.name}
   '';

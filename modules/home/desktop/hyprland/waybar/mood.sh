@@ -9,7 +9,7 @@ if [ "${1:-}" = "next" ]; then
     exit 0
 fi
 
-cute=(":3" ">⩊<" "(⸝⸝0⸝⸝0⸝⸝)" "(⸝⸝⩌ ⤙ ⩌⸝⸝)" "ᗜ⩊ᗜ" "Meow :3" "(=^･ω･^=)" "ฅ^•ﻌ•^ฅ" "₍^. .^₎⟆")
+cute=(":3" ">⩊<" "(⸝⸝0⸝⸝0⸝⸝)" "(⸝⸝⩌ ⤙ ⩌⸝⸝)" "ᗜ⩊ᗜ" "Meow :3" "(=^･ω･^=)" "ฅ^•ﻌ•^ฅ" "₍^. .^₎⟆" "(˵◝ ⩊ ◜˵マ")
 sleepy=("(-_-) zzZ" "(ᴗ˳ᴗ) zzZ" "(˘ω˘) zzZ" "(=ᴗ˳ᴗ=) zzZ" "(っ- ‸ - ς)" "ᶻ (ᴗ_ᴗ)")
 
 # `mood.sh text` prints only the face, escaped for pango markup (hyprlock)
