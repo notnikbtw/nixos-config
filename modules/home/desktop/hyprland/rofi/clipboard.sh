@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
-#   Enter        copy the entry and paste it into the window you came from
-#   Shift+Enter  only copy it
+#   Enter        copy the entry (paste it yourself with Ctrl+V)
 #   Alt+Delete   remove the selected entry and keep the list open
 #   First row    clear the whole history
 
@@ -26,16 +25,6 @@ with_thumbs() {
     done
 }
 
-# After rofi closes, focus is back on the previous window; send it the paste
-# shortcut. Kitty pastes with Ctrl+Shift+V.
-paste_into_window() {
-    sleep 0.1
-    case "$(hyprctl activewindow -j | jq -r .class)" in
-        kitty) wtype -M ctrl -M shift -k v -m shift -m ctrl ;;
-        *)     wtype -M ctrl -k v -m ctrl ;;
-    esac
-}
-
 confirm_clear() {
     local answer
     answer="$(printf '%s\n' "No" "Yes, clear everything" | rofi -dmenu -i -p "Clear clipboard history?")"
@@ -54,23 +43,18 @@ while true; do
         exit 0
     fi
 
-    # Shift+Return is rofi's own "accept alt"; unbind it to use it as custom-2
     choice="$({ printf '%s\n' "$clear_label"; printf '%s\n' "$history" | with_thumbs; } \
         | rofi -dmenu -i -show-icons -p "Clipboard" \
             -theme-str 'element-icon { size: 32px; }' \
-            -kb-accept-alt "" \
-            -kb-custom-1 "Alt+Delete" \
-            -kb-custom-2 "Shift+Return")"
+            -kb-custom-1 "Alt+Delete")"
     code=$?
 
     case "$code" in
-        0|11)
+        0)
             if [ "$choice" = "$clear_label" ]; then
                 confirm_clear
             else
                 printf '%s' "$choice" | cliphist decode | wl-copy
-                # 0 = Enter: also paste; 11 = Shift+Enter: copy only
-                [ "$code" -eq 0 ] && paste_into_window
             fi
             exit 0
             ;;

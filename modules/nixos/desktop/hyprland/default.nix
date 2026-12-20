@@ -39,7 +39,6 @@
       (rofi.override { plugins = [ rofi-calc ]; })
 
       libqalculate
-      wtype
       brightnessctl
       playerctl
       networkmanagerapplet

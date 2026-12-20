@@ -62,6 +62,10 @@ hl.config({
     mouse_move_enables_dpms = true,
   },
 
+  render = {
+    cm_auto_hdr = 0,
+  },
+
   input = {
     kb_layout    = "us,ua",
     kb_variant   = "",
