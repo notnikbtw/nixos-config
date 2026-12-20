@@ -15,16 +15,15 @@ count() { hyprctl clients | grep -c "class: screensaver"; }
 case "${1:-}" in
   start)
     idle="${2:?usage: screensaver.sh start <idle-seconds>}"
+    pidof hyprlock >/dev/null && exit 0
     [ "$(count)" -gt 0 ] && exit 0
     touch "$starting"
 
-    # One kitty per monitor, placed on that monitor's active workspace
     hyprctl eval "for _, m in ipairs(hl.get_monitors()) do
       hl.exec_cmd('kitty --class screensaver $self run',
         { workspace = m.active_workspace.id .. ' silent', fullscreen = true })
     end" >/dev/null
 
-    # Wait (max ~3 s) until every monitor has its window
     monitors=$(hyprctl monitors | grep -c "^Monitor")
     for _ in $(seq 30); do
       [ "$(count)" -ge "$monitors" ] && break

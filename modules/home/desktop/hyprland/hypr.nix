@@ -23,7 +23,7 @@
   xdg.configFile."hypr/colors.lua".text =
     "return " + lib.generators.toLua { } osConfig.my.appearance.themeSettings.colors;
   xdg.configFile."hypr/fonts.conf".text = ''
-    $fontMono = ${osConfig.my.appearance.fonts.mono.name}
+    $fontDesktop = ${osConfig.my.appearance.fonts.desktop.name}
   '';
   xdg.configFile."hypr/lua".source           = ./hypr/lua;
   xdg.configFile."hypr/scripts".source       = ./hypr/scripts;

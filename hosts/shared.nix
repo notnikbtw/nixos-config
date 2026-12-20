@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   imports = [
     # Base system
@@ -32,6 +32,12 @@
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Berlin";
   programs.localsend.enable = true;
+
+  # Pixel font for Waybar, rofi, Dunst and hyprlock (terminals keep FiraCode).
+  my.appearance.fonts.desktop = {
+    name = "DepartureMono Nerd Font";
+    package = pkgs.nerd-fonts.departure-mono;
+  };
 
   home-manager.users.nik.imports = [ ../home/home.nix ];
 }

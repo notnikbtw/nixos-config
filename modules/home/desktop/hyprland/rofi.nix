@@ -5,7 +5,7 @@ in
 {
   xdg.configFile."rofi/font.rasi".text = ''
     * {
-        font: "${fonts.mono.name} ${toString fonts.size}";
+        font: "${fonts.desktop.name} ${toString fonts.size}";
     }
   '';
   xdg.configFile."rofi/icons.rasi".text = ''

@@ -8,7 +8,7 @@ in
     enable = true;
     settings = {
       global = {
-        font = "${fonts.mono.name} ${toString fonts.size}";
+        font = "${fonts.desktop.name} ${toString fonts.size}";
         origin = "top-right";
         offset = "(10, 10)";
         width = 360;

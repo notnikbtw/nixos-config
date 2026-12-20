@@ -1,7 +1,7 @@
 { config, osConfig, lib, pkgs, ... }:
 let
   fonts = osConfig.my.appearance.fonts;
-  # Only hosts with a battery run power-profiles-daemon (see hosts/laptop)
+  # Only hosts with a battery and a backlight run power-profiles-daemon (see hosts/laptop)
   mobile = osConfig.services.power-profiles-daemon.enable;
   mood = "${config.xdg.configHome}/waybar/mood.sh";
 
@@ -14,6 +14,18 @@ let
     body=$(cal -m | tail -n +2 | sed -E "s/(^|[^0-9])($today)([^0-9]|$)/\\1<span foreground='${c.accent}'><b>\\2<\/b><\/span>\\3/")
     notify-send -a Calendar -t 10000 -h string:x-dunst-stack-tag:calendar \
       "$(date '+%A, %d %B %Y')" "<tt>$body</tt>"
+  '';
+
+
+  dnd = pkgs.writeShellScript "waybar-dnd" ''
+    if [ "''${1:-}" = toggle ]; then
+      dunstctl set-paused toggle
+      pkill -RTMIN+9 waybar
+    elif [ "$(dunstctl is-paused)" = true ]; then
+      echo '{"text":"󰂛","tooltip":"Do not disturb: on, '"$(dunstctl count waiting)"' waiting","class":"on"}'
+    else
+      echo '{"text":"󰂚","tooltip":"Do not disturb: off","class":"off"}'
+    fi
   '';
 in
 {
@@ -33,10 +45,11 @@ in
       spacing = 12;
 
       modules-left = [ "hyprland/workspaces" "custom/mood" ];
-      modules-center = [ "idle_inhibitor" "privacy" "clock" ];
+      modules-center = [ "clock" ];
+      # Right: indicators and toggles, then system, then devices
       modules-right =
-        [ "cpu" "memory" ]
-        ++ lib.optionals mobile [ "power-profiles-daemon" "battery" ]
+        [ "privacy" "custom/dnd" "idle_inhibitor" "cpu" "memory" ]
+        ++ lib.optionals mobile [ "power-profiles-daemon" "battery" "backlight" ]
         ++ [ "wireplumber" "bluetooth" "network" "tray" ];
 
       "hyprland/workspaces" = {
@@ -45,6 +58,15 @@ in
         format = "{icon}";
         format-icons = { active = ""; } // lib.genAttrs (map toString (lib.range 1 10)) (n: n);
         persistent-workspaces = lib.genAttrs (map toString (lib.range 1 5)) (_: [ ]);
+      };
+
+      "custom/dnd" = {
+        exec = "${dnd}";
+        return-type = "json";
+        interval = 10;
+        signal = 9;
+        on-click = "${dnd} toggle";
+        on-click-right = "dunstctl history-pop";
       };
 
       idle_inhibitor = {
@@ -98,6 +120,12 @@ in
         states = { warning = 25; critical = 10; };
       };
 
+      backlight = {
+        format = "{icon} {percent}%";
+        format-icons = [ "󰃞" "󰃟" "󰃝" "󰃠" ];
+        tooltip = false;
+      };
+
       wireplumber = {
         format = "{icon} {volume}%";
         format-muted = "󰝟";
@@ -134,7 +162,7 @@ in
 
     style = colorDefs + ''
       * {
-        font-family: "${fonts.mono.name} Propo", "${fonts.mono.name}";
+        font-family: "${fonts.desktop.name} Propo", "${fonts.desktop.name}";
         font-size: ${toString fonts.size}px;
         min-height: 0;
         border: none;
@@ -166,6 +194,8 @@ in
       #custom-mood.busy { color: @orange; }
       #custom-mood.sad { color: @red; }
       #custom-mood.sleepy { color: @blue; }
+      #custom-dnd.on { color: @accent; }
+      #custom-dnd.off { color: @muted; }
       #idle_inhibitor.activated { color: @accent; }
       #idle_inhibitor.deactivated { color: @muted; }
       #privacy-item { color: @red; }

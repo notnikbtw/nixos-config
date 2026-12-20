@@ -65,6 +65,12 @@ in
       default = { name = "Noto Sans"; package = pkgs.noto-fonts; };
       description = "Proportional font for the user interface.";
     };
+    desktop = lib.mkOption {
+      type = namedPackage;
+      default = cfg.fonts.mono;
+      defaultText = lib.literalExpression "config.my.appearance.fonts.mono";
+      description = "Font of the desktop shell: Waybar, rofi, Dunst and hyprlock. Terminals and code keep the mono font.";
+    };
     size = lib.mkOption {
       type = lib.types.int;
       default = 11;
@@ -88,6 +94,7 @@ in
       enableDefaultPackages = true;
       packages = [
         cfg.fonts.mono.package
+        cfg.fonts.desktop.package
         cfg.fonts.ui.package
         pkgs.noto-fonts-color-emoji
       ];
