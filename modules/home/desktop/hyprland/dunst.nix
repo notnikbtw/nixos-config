@@ -1,7 +1,21 @@
-{ osConfig, ... }:
+{ osConfig, pkgs, ... }:
 let
   fonts = osConfig.my.appearance.fonts;
   c = osConfig.my.appearance.themeSettings.colors;
+
+  sattySaved = pkgs.writeShellScript "satty-saved" ''
+    file=''${DUNST_BODY#*\'}
+    file=''${file%\'*}
+    [ -f "$file" ] || exit 0
+
+    action=$(${pkgs.libnotify}/bin/notify-send -a Screenshot -i "$file" \
+      -A default=Show "Edited screenshot saved" "$file")
+
+    [ "$action" = default ] && ${pkgs.dbus}/bin/dbus-send --session \
+      --dest=org.freedesktop.FileManager1 --type=method_call \
+      /org/freedesktop/FileManager1 org.freedesktop.FileManager1.ShowItems \
+      array:string:"file://$file" string:""
+  '';
 in
 {
   services.dunst = {
@@ -40,6 +54,12 @@ in
         foreground = c.textBright;
         frame_color = c.red;
         timeout = 0;
+      };
+      satty_saved = {
+        appname = "satty";
+        body = "File saved to *";
+        format = "";
+        script = "${sattySaved}";
       };
     };
   };

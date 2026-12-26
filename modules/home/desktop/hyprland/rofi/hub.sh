@@ -97,6 +97,8 @@ main_menu() {
                 exit 0
                 ;;
             *"Screenshot"*)
+                # Wait for rofi's fade-out
+                sleep 0.3
                 "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/screenshot.sh"
                 exit 0
                 ;;
