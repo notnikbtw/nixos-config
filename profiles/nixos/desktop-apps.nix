@@ -6,8 +6,9 @@
     obsidian
     prismlauncher
     libreoffice
-    anki
+    # anki
     krita
+    pixelorama
     metadata-cleaner
 
     libnotify
