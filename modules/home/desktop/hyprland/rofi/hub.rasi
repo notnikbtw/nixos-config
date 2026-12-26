@@ -44,6 +44,7 @@ entry {
 
 listview {
     lines: 7;
+    fixed-height: false;
     spacing: 4px;
     scrollbar: false;
     cycle: true;
