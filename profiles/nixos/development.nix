@@ -5,7 +5,6 @@
     go
     nodejs_24
     pnpm
-    python3
     gcc
     gnumake
     git
